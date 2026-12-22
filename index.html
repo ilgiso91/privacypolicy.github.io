@@ -65,7 +65,7 @@
 <main>
     <h1>Privacy Policy - Safa</h1>
 
-    <p><strong>Last Updated:</strong> November 6, 2026</p>
+    <p><strong>Last Updated:</strong> December 22, 2026</p>
 
     <p>This Privacy Policy explains how Safa ("we," "us," or "our") collects, uses, stores, and protects information when you use the Safa mobile application for iOS and Android (the "App"). Safa is operated by Ismail Turanli. You can contact us at <a href="mailto:TuranliApp@gmail.com">TuranliApp@gmail.com</a>.</p>
 
@@ -85,7 +85,7 @@
         <li><strong>App preferences:</strong> You may choose settings such as calculation preferences, notification preferences, selected city or mosque, Quran reading progress, saved tools, or similar app choices. These are stored on your device.</li>
         <li><strong>Ask Imam questions:</strong> If you use Ask Imam, the question you type is sent to our AI service provider to generate an answer. See Section 3.</li>
         <li><strong>Reported AI answers:</strong> If you use the "Report" option on an AI answer, that answer and the question it replied to are sent to us for review. See Section 3.</li>
-        <li><strong>Promotional codes:</strong> In the Android app, you can enter a promotional code we provide to receive premium access for a limited time. Our server checks the code without storing it. To limit guessing, it records the number of attempts linked to your anonymous ID and to a one-way keyed hash of your network address, and deletes these records within 2 days. If the code is valid, premium access is granted through RevenueCat, and our server records when it was granted and when it ends, and deletes that record after 30 days.</li>
+        <li><strong>Promotional codes:</strong> In the Android app, you can enter a promotional code we provide to receive premium access for a limited time. Our server checks the code without storing it. To limit guessing, it records the number of attempts linked to your anonymous ID and to a one-way keyed hash of your network address, and deletes these records within 2 days. If the code is valid, premium access is granted through RevenueCat, and our server records, linked to your anonymous ID, when it was granted and when it ends, so that a code can be used only once per installation. That record is deleted after 400 days.</li>
     </ul>
 
     <h3>1.2 Information Collected Automatically</h3>
@@ -94,7 +94,7 @@
         <li><strong>Usage information:</strong> App interactions such as screens viewed, sessions, and a small number of in-app events (for example, when the premium screen is shown or closed, when prayer times are first viewed, and whether a permission was granted). These events do not include your name, contact details, or the text you read or type.</li>
         <li><strong>Diagnostics:</strong> Crash logs, error reports, and related device state used to find and fix problems.</li>
         <li><strong>App-specific identifiers:</strong> Random identifiers created by our service providers: the Google Analytics for Firebase app instance ID, the Firebase Crashlytics installation ID, a RevenueCat customer ID, and, in the Android app, an anonymous Firebase Authentication ID created the first time you use Ask Imam. These identifiers are not linked to your name or contact details.</li>
-        <li><strong>Network information:</strong> Like any internet service, our servers and service providers receive your IP address when the App connects to them. Google Analytics derives an approximate location (such as country or city) from a masked IP address. Our AI server keeps only a one-way keyed hash of your network address, for rate limiting, and deletes it within 2 days.</li>
+        <li><strong>Network information:</strong> Like any internet service, our servers and service providers receive your IP address when the App connects to them. Google Analytics derives an approximate location (such as country or city) from a masked IP address. In the Android app, our server uses a one-way keyed hash of your network address to limit how often its features can be used, and deletes it within 2 days. Google Cloud, which hosts our server, also records the IP address of each request in its technical request logs, which are kept for 30 days. These logs do not contain your questions or the answers.</li>
         <li><strong>Purchase information:</strong> If you buy a subscription or other premium access, we receive the product, price, purchase date, and subscription status from Apple, Google Play, and RevenueCat. Google Analytics also records in-app purchase events. We do not receive or store your payment card details.</li>
     </ul>
 
@@ -138,8 +138,8 @@
         <li><strong>How it is sent:</strong> In the Android app, questions go to our server on Google Firebase (Cloud Functions, European Union, Frankfurt region), which forwards them to OpenAI. In the iOS app, questions are sent to OpenAI through AIProxy, a service that protects our OpenAI access key.</li>
         <li><strong>What OpenAI keeps:</strong> OpenAI does not use data sent through its API to train its models by default. It may keep requests and answers in abuse-monitoring logs for up to 30 days, unless the law requires longer. For Android requests, we ask OpenAI not to store the conversation, and we send a one-way hashed identifier instead of any ID that identifies you, so that OpenAI can detect abuse.</li>
         <li><strong>Content checks:</strong> In the Android app, our server also sends your question and the generated answer to OpenAI's moderation service, which flags harmful content. If either is flagged, you receive a short notice instead of an answer. Only the type of content that was flagged is logged, never the text.</li>
-        <li><strong>What our server keeps:</strong> Our server does not store the text of your questions or of the answers. It keeps only technical usage records linked to an anonymous ID (such as how many questions were asked today, whether premium access is active, a request ID, and the size of the request), and deletes them automatically within 30 days.</li>
-        <li><strong>Reported answers:</strong> If you report an answer (available in the Android app), we store that answer, the question it replied to, your app language, and the time of the report, together with a one-way hashed reporter ID. We use reports only to review answers and improve the feature, and delete them automatically after 90 days. You can report up to 10 answers a day.</li>
+        <li><strong>What our server keeps:</strong> Our server does not store the text of your questions or of the answers. It keeps only technical usage records linked to an anonymous ID (such as how many questions were asked today, whether premium access is active, a request ID, and the size of the request). These records are deleted automatically about 30 days after you last use the feature.</li>
+        <li><strong>Reported answers:</strong> If you report an answer (available in the Android app), we store that answer, the question it replied to, your app language, the time of the report, and whether our server could confirm that it generated the answer, together with a reporter ID. The reporter ID is a keyed hash of your anonymous ID that changes every day. It does not show us who you are, but because we hold the key we could match it to an anonymous ID, so we treat it as personal information. To prevent misuse, we also count reports per anonymous ID and per network, using keyed hashes that are deleted within 2 days. We use reports only to review answers and improve the feature, and delete them automatically after 90 days. You can report up to 10 answers a day.</li>
     </ul>
 
     <p>Please do not submit sensitive personal information, confidential information, financial information, medical information, legal information, or information about others into Ask Imam. AI-generated answers may be inaccurate or incomplete and should not be treated as religious rulings (fatwa), legal advice, medical advice, financial advice, or professional counseling.</p>
@@ -190,9 +190,10 @@
     <ul>
         <li><strong>App preferences and progress:</strong> Stored on your device until you reset them or delete the App.</li>
         <li><strong>Ask Imam questions and answers:</strong> Not stored on our server. OpenAI may keep them in abuse-monitoring logs for up to 30 days.</li>
-        <li><strong>Ask Imam usage records:</strong> Deleted automatically within 30 days; network-level rate-limit records within 2 days.</li>
+        <li><strong>Ask Imam usage records:</strong> Deleted automatically about 30 days after you last use Ask Imam; network-level rate-limit records within 2 days.</li>
+        <li><strong>Server request logs (including IP addresses):</strong> Deleted automatically after 30 days.</li>
         <li><strong>Reported AI answers:</strong> Deleted automatically after 90 days.</li>
-        <li><strong>Promotional code records:</strong> Attempt records deleted automatically within 2 days; records of a granted code after 30 days.</li>
+        <li><strong>Promotional code records:</strong> Attempt records deleted automatically within 2 days; records of a granted code after 400 days.</li>
         <li><strong>Analytics:</strong> User-level and event-level Google Analytics data is kept for no longer than 14 months; aggregated reports may be kept longer.</li>
         <li><strong>Crash reports:</strong> Firebase Crashlytics keeps crash reports and their installation IDs for 90 days.</li>
         <li><strong>Subscription records:</strong> Retained as needed to validate purchases, provide premium access, resolve disputes, and comply with legal obligations.</li>
@@ -206,7 +207,7 @@
         <li><strong>Notifications:</strong> You can enable or disable notifications in your device settings.</li>
         <li><strong>Ask Imam:</strong> Using Ask Imam and reporting answers are optional.</li>
         <li><strong>Subscriptions:</strong> You can manage or cancel subscriptions in your Apple ID settings (iOS) or in Google Play under Payments &amp; subscriptions (Android).</li>
-        <li><strong>Deletion and other requests:</strong> You may contact us at <a href="mailto:TuranliApp@gmail.com">TuranliApp@gmail.com</a> to request access to, correction of, or deletion of information we hold about you. Because Safa has no accounts, please include details that help us find your data, such as your purchase order number.</li>
+        <li><strong>Deletion and other requests:</strong> You may contact us at <a href="mailto:TuranliApp@gmail.com">TuranliApp@gmail.com</a> to request access to, correction of, or deletion of information we hold about you. Because Safa has no accounts, please include details that help us find your data, such as your purchase order number if you have made a purchase. If you have not, we usually cannot tell which anonymous records are yours; they are deleted automatically as described in Section 6.</li>
         <li><strong>Device data:</strong> You may delete the App to remove locally stored app data from your device, subject to your device backup settings.</li>
     </ul>
 
